@@ -24,9 +24,9 @@ import { jsonLd } from "@/lib/jsonld";
 import { permanentRedirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Hotel delivery, 24 hours | Puff Vegas",
+  title: "Hotel delivery, noon to midnight | Puff Vegas",
   description:
-    "Delivery to Las Vegas Strip hotels, $20 flat on orders over $79, about 25–40 minutes. Meet the runner at your valet or rideshare pickup. Cash or card on handover, ID checked every time.",
+    "Delivery to Las Vegas Strip hotels, $20 flat on orders over $79, about 25–40 minutes, noon to midnight. Meet the runner at your valet or rideshare pickup. Cash or card on handover, ID checked every time.",
   alternates: { canonical: "/delivery" },
 };
 
@@ -82,7 +82,7 @@ export default async function DeliveryPage({
         name: "How long does delivery take?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "About 25\u201340 minutes, 24 hours a day.",
+          text: "About 25\u201340 minutes, noon to midnight. The shop itself is open 24 hours for pickup.",
         },
       },
       {
