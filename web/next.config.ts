@@ -18,6 +18,24 @@ const nextConfig: NextConfig = {
         destination: "/delivery/treasure-island",
         permanent: true,
       },
+      /* Short links printed on paper (Kemal, 2026-11-29). Temporary (307) on
+         purpose: the QR codes on the sign and the delivery cards are permanent,
+         so where they land must stay changeable here. */
+      // Shop sign QR → the order sheet, tagged so analytics can count scans.
+      {
+        source: "/order",
+        destination: "/delivery/order?utm_source=sign&utm_medium=qr&utm_campaign=shop-sign",
+        permanent: false,
+      },
+      // Texted or carded after each delivery → Google's "write a review" form
+      // for the shop's listing (place ID read off Google Maps, matches the
+      // listing's feature id 0x80c8c5d67697a61f:0xc2bd6b7d825bcbc3).
+      {
+        source: "/review",
+        destination:
+          "https://search.google.com/local/writereview?placeid=ChIJH6aXdtbFyIARw8tbgn1rvcI",
+        permanent: false,
+      },
       ...ecwidRedirects.map((r) => ({ ...r, permanent: true })),
       // Anything under the old /products/ the crawl did not see. Must stay
       // after the exact map above: redirects match first-listed-first.
