@@ -8,6 +8,9 @@ import { jsonLd } from "@/lib/jsonld";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import AgeGate from "@/components/AgeGate";
+import { headers } from "next/headers";
+import { AGE_HEADER, PATH_HEADER, URL_HEADER } from "@/lib/age-shared";
 
 /* Marquee Neon uses three faces and each one has exactly one job.
 
@@ -192,9 +195,17 @@ const SITE_JSONLD = {
   "@graph": [STORE_NODE, WEBSITE_NODE],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  /* 21+ before anything else (components/AgeGate.tsx). Every page already
+     reads this bit, so reading it here makes nothing newly dynamic. /age is
+     the gate's own page and is never covered by it. */
+  const h = await headers();
+  const path = h.get(PATH_HEADER) ?? "/";
+  const gated = h.get(AGE_HEADER) !== "1" && !path.startsWith("/age");
+  const next = h.get(URL_HEADER) ?? path;
+
   return (
     /* suppressHydrationWarning: the head script below sets data-theme on this
        element before React hydrates, so the DOM deliberately disagrees with
@@ -214,7 +225,15 @@ export default function RootLayout({
         <InlineScript html={INIT_SCRIPT} />
       </head>
       <body>
-        {children}
+        {gated ? (
+          <>
+            <AgeGate next={next} />
+            {/* Rendered for search engines, unreachable for people. */}
+            <div inert>{children}</div>
+          </>
+        ) : (
+          children
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLd(SITE_JSONLD)}

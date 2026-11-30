@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { AGE_COOKIE, AGE_HEADER, PATH_HEADER } from "@/lib/age-shared";
+import { AGE_COOKIE, AGE_HEADER, PATH_HEADER, URL_HEADER } from "@/lib/age-shared";
 import { verifyAffirmation } from "@/lib/age";
 
 /**
@@ -25,6 +25,7 @@ export async function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set(AGE_HEADER, affirmed ? "1" : "0");
   headers.set(PATH_HEADER, request.nextUrl.pathname);
+  headers.set(URL_HEADER, request.nextUrl.pathname + request.nextUrl.search);
 
   return NextResponse.next({ request: { headers } });
 }
