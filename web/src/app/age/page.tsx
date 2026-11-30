@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import a from "./Age.module.css";
 import Bulbs from "@/components/Bulbs";
 import { Wordmark } from "@/components/Chrome";
+import { AgeForm } from "@/components/AgeGate";
 import { LEGAL_AGE } from "@/lib/age";
 import { SHOP_STREET } from "@/lib/shop";
 
@@ -19,10 +20,8 @@ type Search = { next?: string; error?: string; denied?: string };
  *
  * Centred lockup, gold eyebrow, bulb strip, MM / DD / YYYY, magenta ENTER.
  *
- * The three numeric fields are `inputMode="numeric"` rather than
- * `type="number"`: a spinner on a birth year is nonsense, and number inputs
- * silently discard leading zeros, which is exactly what a two-digit month
- * field is made of.
+ * Every other page shows the same form as an overlay (components/AgeGate.tsx).
+ * This page is where /api/age lands for a mistyped date or an under-21 answer.
  */
 export default async function AgeGate({
   searchParams,
@@ -86,66 +85,7 @@ export default async function AgeGate({
               when a runner hands an order over — this is the first of two.
             </p>
 
-            <form className={a.form} action="/api/age" method="POST">
-              <input type="hidden" name="next" value={next} />
-              <div className={a.fields}>
-                <label className={a.field}>
-                  <span className={a.fieldLabel}>MM</span>
-                  <input
-                    className={a.input}
-                    name="month"
-                    inputMode="numeric"
-                    autoComplete="bday-month"
-                    maxLength={2}
-                    placeholder="04"
-                    required
-                    aria-invalid={invalid || undefined}
-                  />
-                </label>
-                <span className={a.slash} aria-hidden="true">
-                  /
-                </span>
-                <label className={a.field}>
-                  <span className={a.fieldLabel}>DD</span>
-                  <input
-                    className={a.input}
-                    name="day"
-                    inputMode="numeric"
-                    autoComplete="bday-day"
-                    maxLength={2}
-                    placeholder="18"
-                    required
-                    aria-invalid={invalid || undefined}
-                  />
-                </label>
-                <span className={a.slash} aria-hidden="true">
-                  /
-                </span>
-                <label className={`${a.field} ${a.fieldYear}`}>
-                  <span className={a.fieldLabel}>YYYY</span>
-                  <input
-                    className={a.input}
-                    name="year"
-                    inputMode="numeric"
-                    autoComplete="bday-year"
-                    maxLength={4}
-                    placeholder="1996"
-                    required
-                    aria-invalid={invalid || undefined}
-                  />
-                </label>
-              </div>
-
-              {invalid ? (
-                <p className={a.error} role="alert">
-                  That date doesn&rsquo;t exist. Check the day and month.
-                </p>
-              ) : null}
-
-              <button className={a.enter} type="submit">
-                Enter
-              </button>
-            </form>
+            <AgeForm next={next} invalid={invalid} />
           </>
         )}
 
