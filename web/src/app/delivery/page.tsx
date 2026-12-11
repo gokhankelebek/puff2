@@ -24,9 +24,11 @@ import { jsonLd } from "@/lib/jsonld";
 import { permanentRedirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Hotel delivery, noon to midnight | Puff Vegas",
+  /* Worded the way people search (Search Console, Dec 2026): "vape delivery
+     las vegas" ranked 21st while the old title said only "Hotel delivery". */
+  title: "Vape & Smoke Shop Delivery in Las Vegas, Noon to Midnight | Puff Vegas",
   description:
-    "Delivery to Las Vegas Strip hotels, $20 flat on orders over $79, about 25–40 minutes, noon to midnight. Meet the runner at your valet or rideshare pickup. Cash or card on handover, ID checked every time.",
+    "Vape, cigarette and smoke shop delivery to Las Vegas Strip hotels: $20 flat on orders over $79, about 25–40 minutes, noon to midnight. Meet the runner at your valet or rideshare pickup. Cash or card on handover, ID checked every time.",
   alternates: { canonical: "/delivery" },
 };
 
@@ -130,13 +132,18 @@ export default async function DeliveryPage({
 
       <main className={d.main}>
         <section className={d.hero}>
-          <h1 className={d.heroTitle}>
+          {/* The keyword-bearing heading; the big terms line under it is a <p>,
+              the same split as the homepage hero. */}
+          <h1 className={d.eyebrow}>
+            Vape &amp; smoke shop delivery · Las Vegas Strip hotels
+          </h1>
+          <p className={d.heroTitle}>
             {DELIVERY_STRIP_FEE_LABEL} flat.
             <br />
             {DELIVERY_MINIMUM_LABEL}.
             <br />
             Noon to midnight.
-          </h1>
+          </p>
           <p className={d.heroSub}>
             We run to Strip hotels from noon to midnight from {SHOP_STREET}; the shop itself never closes. One
             price, whatever you order and wherever you are on the Boulevard.

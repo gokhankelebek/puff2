@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
           "https://search.google.com/local/writereview?placeid=ChIJH6aXdtbFyIARw8tbgn1rvcI",
         permanent: false,
       },
+      // Old storefront share links and map page, still crawled (Search
+      // Console, Dec 2026). No product id survives to map them by.
+      { source: "/shared-products/:path*", destination: "/floor", permanent: true },
+      { source: "/maps", destination: "/pickup", permanent: true },
       ...ecwidRedirects.map((r) => ({ ...r, permanent: true })),
       // Anything under the old /products/ the crawl did not see. Must stay
       // after the exact map above: redirects match first-listed-first.
