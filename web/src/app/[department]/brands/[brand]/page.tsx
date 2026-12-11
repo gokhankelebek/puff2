@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { brandFallback } from "@/lib/dead-links";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import cat from "../../Category.module.css";
@@ -58,7 +59,13 @@ export default async function BrandHubPage({
 
   const inDept = await commerce.getProducts({ department });
   const name = brandNameForSlug(inDept, slug);
-  if (!name) notFound();
+  if (!name) {
+    /* Not on this shelf (any more). If the brand lives on another one, go
+       there; if the shop dropped it, the shelf's brand list is the nearest
+       page that still answers the search. */
+    const to = await brandFallback(slug);
+    permanentRedirect(to ?? `/${department}/brands`);
+  }
 
   const items = inDept
     .filter((p) => p.brand === name)

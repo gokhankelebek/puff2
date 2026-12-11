@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { productFallback } from "@/lib/dead-links";
 import { cookies, headers } from "next/headers";
 import { DRAFT_COOKIE, draftItemCount, parseDraft } from "@/lib/draft";
 import type { Metadata } from "next";
@@ -55,7 +56,12 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const product = await commerce.getProduct(slug);
-  if (!product) notFound();
+  if (!product) {
+    // Discontinued: send the visitor (and the page's rankings) to the brand.
+    const to = await productFallback(slug);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
 
   const h = await headers();
   const affirmed = h.get(AGE_HEADER) === "1";

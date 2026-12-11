@@ -4,6 +4,17 @@
 
 .hero { padding: 24px var(--gutter) 18px; }
 
+.eyebrow {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .heroTitle {
   font-family: var(--font-display);
   font-weight: 400;
