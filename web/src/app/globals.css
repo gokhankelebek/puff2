@@ -63,10 +63,11 @@
   --photo-4: #1f1524;
   --photo-5: #101f1a;
 
-  /* The ground the department card art (public/dept-art) was rendered on.
-     Defined here only — NOT re-picked for day: the renders are always night,
-     so the box they sit in is too, and it shows while an image loads. */
-  --art-ground: #0d0418;
+  /* The ground of the department card photos (public/dept-art): the charcoal
+     of their studio wall and slate. Defined here only — NOT re-picked for
+     day: the photos are always dark, so the box they sit in is too, and it
+     shows while an image loads. */
+  --art-ground: #1c1c1c;
 
   /* Flavour swatches. This is product data, not brand colour: the only job is
      separating ten families at thumbnail size, so they stay saturated and are
