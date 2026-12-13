@@ -273,8 +273,7 @@ export const SHOP_EDITS: Record<string, ShopEdit> = {
   //     rule, do not round them.
   //
   //     Repriced, already on the site:
-  "Foger Kit + Pod 30.000 Puff": { priceCents: 3691 },
-  "Foger Bit 35K": { priceCents: 3991 },
+  // Foger Kit and Foger Bit 35K were repriced 2026-12-12 (below).
   "Lost Mary 70K Nera Kits": { priceCents: 4498 },
   "Float X 10K": { priceCents: 3594 },
   "Raz RL Classic 35k": { priceCents: 3991 },
@@ -306,7 +305,7 @@ export const SHOP_EDITS: Record<string, ShopEdit> = {
   "Lost Mary VIZ 55K Nicotine Vape": { publish: true, priceCents: 4198 },
   "Geek Bar Pulse 2 15K": { publish: true, priceCents: 3991 },
   "Geek Bar Clio Platinum Kit": { publish: true, priceCents: 4498 },
-  "Geek Bar Clio Pod": { publish: true, priceCents: 2999 },
+  "Geek Bar Clio Pod": { publish: true, priceCents: 3499 }, // $29.99 → $34.99 on 2026-12-12
   "Horizon Tech 100K Disposable Vape": { publish: true, priceCents: 4998 },
   "Raz Rx 50K Dew Edition": { publish: true, priceCents: 3991 },
   "Flum 3000 Puffs": { publish: true, priceCents: 2499 },
@@ -390,6 +389,21 @@ export const SHOP_EDITS: Record<string, ShopEdit> = {
   // "alüminyum değil aslında plastic grinder olacak" (2026-11-21).
   "Grinder": { publish: true, priceCents: 1000, title: "Plastic Grinder", aka: ["Aluminium Grinder"] },
   "Perfume": { publish: true },
+
+  // --- Kemal, WhatsApp, 2026-12-12 ("Yeni fiyatlar").
+  "Foger Kit + Pod 30.000 Puff": { priceCents: 3999 }, // "Foger kit"
+  "Foger 30.000 Puff Pod": { priceCents: 2999 }, // "Foger pod"
+  "Foger Bit 35K": { priceCents: 3691 },
+  // "Geek bar clip pod $34.99" is the Clio pod: its price is set above.
+  "North Stellar 40.000 Puff": { priceCents: 2999 }, // "North Stella kit"
+  "Virginia Slims": { priceCents: 1845 }, // Capri was already $18.45
+  // Dip, $11.99. Smokeless stays off the site until its warning text exists;
+  // the price is kept here so it is right the day it publishes.
+  "Copenhagen Nicotine Pouches": { priceCents: 1199 },
+  "Skoal": { priceCents: 1199 },
+  "Longhorn": { priceCents: 1199 },
+  // Not in the catalogue yet, so nothing to price: ZYN 11mg and Alp 12mg
+  // ($11.99) and Geek Bar Mate Pod ($34.99).
 };
 
 /* "Pouches Ultra ve Alp hariç hepsi 10.99" — every nicotine pouch is $10.99
