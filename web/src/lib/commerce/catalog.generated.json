@@ -7293,7 +7293,7 @@
   "onlineSkus": 12,
   "skuCount": 12,
   "stock": 405,
-  "priceCents": 1099,
+  "priceCents": 1199,
   "flavors": [
    {
     "value": "Wintergreen Long Cut",
@@ -11790,7 +11790,7 @@
   "onlineSkus": 65,
   "skuCount": 65,
   "stock": 958,
-  "priceCents": 2699,
+  "priceCents": 2999,
   "puffCount": 30000,
   "flavors": [
    {
@@ -12154,7 +12154,7 @@
   "onlineSkus": 25,
   "skuCount": 25,
   "stock": 325,
-  "priceCents": 3991,
+  "priceCents": 3691,
   "puffCount": 35000,
   "flavors": [
    {
@@ -12277,7 +12277,7 @@
   "onlineSkus": 71,
   "skuCount": 71,
   "stock": 868,
-  "priceCents": 3691,
+  "priceCents": 3999,
   "puffCount": 30000,
   "flavors": [
    {
@@ -14191,7 +14191,7 @@
   "onlineSkus": 0,
   "skuCount": 5,
   "stock": 37,
-  "priceCents": 2999,
+  "priceCents": 3499,
   "flavors": [
    {
     "value": "Blue Razz Ice",
@@ -21573,7 +21573,7 @@
   "onlineSkus": 0,
   "skuCount": 9,
   "stock": 44,
-  "priceCents": 999,
+  "priceCents": 1199,
   "flavors": [
    {
     "value": "Natural Long Cut",
@@ -27972,7 +27972,7 @@
   "onlineSkus": 38,
   "skuCount": 38,
   "stock": 202,
-  "priceCents": 3595,
+  "priceCents": 2999,
   "puffCount": 40000,
   "flavors": [
    {
@@ -37362,7 +37362,7 @@
   "onlineSkus": 4,
   "skuCount": 4,
   "stock": 105,
-  "priceCents": 999,
+  "priceCents": 1199,
   "flavors": [
    {
     "value": "Straight Long Cut",
@@ -44703,7 +44703,7 @@
   "onlineSkus": 11,
   "skuCount": 11,
   "stock": 115,
-  "priceCents": 1569,
+  "priceCents": 1845,
   "flavors": [
    {
     "value": "Menthol",
